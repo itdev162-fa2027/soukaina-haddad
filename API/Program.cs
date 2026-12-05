@@ -42,8 +42,12 @@ record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 */
 
 using Persistence;
+using Stripe;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Configure Stripe API key
+StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
 // Add CORS services
 builder.Services.AddCors(options =>
